@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EZZINE STORE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-header: #0b0b0b;
+    --bg-main: #121212;
+    --bg-panel: #171717;
+    --bg-card: #1e1e1e;
+    --border: #2e2e2e;
+    --text-bright: #f5f2ec;
+    --text-primary: #cfc9c0;
+    --text-muted: #8a857e;
+    --accent-blue: #ff7a1a;
+    --accent-green: #ff9142;
+    --green-dark: #c2410c;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{
+    font-family:'Inter', sans-serif;
+    background: var(--bg-main);
+    color: var(--text-primary);
+  }
+  h1,h2,h3,.brand,.tab{ font-family:'Oswald', sans-serif; }
+
+  /* top bar */
+  .topbar{
+    background: var(--bg-header);
+    border-bottom: 1px solid #000;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding: 14px 32px;
+  }
+  .brand{
+    font-weight:700;
+    font-size:1.5rem;
+    letter-spacing:2px;
+    color: var(--accent-blue);
+    text-transform:uppercase;
+  }
+  .tabs{ display:flex; gap:26px; }
+  .tab{
+    font-size:0.85rem;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color: var(--text-primary);
+    text-decoration:none;
+  }
+  .tab:hover{ color: var(--text-bright); }
+
+  /* hero */
+  .hero{
+    position:relative;
+    height:340px;
+    background: linear-gradient(135deg, #2a1a10 0%, #121212 100%);
+    display:flex;
+    align-items:flex-end;
+    overflow:hidden;
+  }
+  /* EDIT: replace this block's background with your own screenshot/banner image, e.g. background: url('your-banner.jpg') center/cover; */
+  .hero-overlay{
+    position:absolute; inset:0;
+    background: linear-gradient(0deg, rgba(11,11,11,0.95) 0%, rgba(11,11,11,0.1) 60%);
+  }
+  .hero-content{ position:relative; padding: 28px 40px; max-width:760px; }
+  .hero-content h1{
+    font-size:2.6rem;
+    color:var(--text-bright);
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  .hero-content p{ color:var(--text-primary); font-size:1rem; max-width:520px; }
+
+  /* info strip */
+  .info-strip{
+    display:flex; flex-wrap:wrap; gap:24px;
+    background: var(--bg-panel);
+    padding:14px 40px;
+    border-bottom:1px solid #000;
+    font-size:0.82rem;
+    color: var(--text-muted);
+  }
+  .info-strip span b{ color: var(--text-primary); font-weight:500; }
+
+  /* layout */
+  .layout{
+    display:grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    padding: 28px 40px 60px;
+    max-width:1200px;
+    margin:0 auto;
+  }
+  @media (max-width: 860px){
+    .layout{ grid-template-columns: 1fr; }
+  }
+
+  /* screenshots */
+  .shots{ display:flex; gap:10px; overflow-x:auto; padding-bottom:6px; margin-bottom:26px; }
+  .shot{
+    flex:0 0 200px;
+    height:112px;
+    border-radius:3px;
+    border:1px solid var(--border);
+    background: #1a1a1a;
+    display:flex; align-items:center; justify-content:center;
+    color: var(--text-muted);
+    font-size:0.75rem;
+    cursor:pointer;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  /* EDIT: replace each .shot div's content with <img src="your-screenshot.jpg"> to show a real screenshot */
+  .shot:hover{ border-color: var(--accent-blue); transform: translateY(-2px); }
+
+  .section h2{
+    font-size:1.1rem;
+    color: var(--text-bright);
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin-bottom:12px;
+    padding-bottom:8px;
+    border-bottom:1px solid var(--border);
+  }
+  .section p{ line-height:1.7; color: var(--text-primary); margin-bottom:24px; }
+
+  .tags{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:30px; }
+  .tag{
+    font-size:0.78rem;
+    padding:6px 14px;
+    border-radius:2px;
+    background: var(--bg-card);
+    border:1px solid var(--border);
+    color: var(--accent-blue);
+  }
+
+  /* sidebar */
+  .sidebar-card{
+    background: var(--bg-panel);
+    border:1px solid var(--border);
+    border-radius:4px;
+    padding:20px;
+    margin-bottom:20px;
+  }
+  .app-id{ display:flex; align-items:center; gap:14px; margin-bottom:18px; }
+  .app-icon{
+    width:64px; height:64px; border-radius:14px;
+    object-fit:cover;
+    background: var(--bg-card);
+    flex-shrink:0;
+  }
+  /* EDIT: replace src on the <img class="app-icon"> below with your real app icon file */
+  .app-id h3{ font-size:1.1rem; color:var(--text-bright); }
+  .app-id span{ font-size:0.78rem; color:var(--text-muted); }
+
+  .install-btn{
+    display:block;
+    width:100%;
+    text-align:center;
+    background: linear-gradient(90deg, var(--green-dark), var(--accent-green));
+    color:#1a0d00;
+    font-weight:600;
+    font-family:'Oswald', sans-serif;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    padding:14px;
+    border-radius:3px;
+    text-decoration:none;
+    margin-bottom:8px;
+    transition: filter 0.15s ease;
+  }
+  /* EDIT: replace href="#" with your real APK / store download link */
+  .install-btn:hover{ filter:brightness(1.08); }
+  .free-note{ text-align:center; font-size:0.78rem; color: var(--text-muted); margin-bottom:4px; }
+
+  .meta-row{
+    display:flex; justify-content:space-between;
+    font-size:0.82rem; padding:10px 0;
+    border-bottom:1px solid var(--border);
+  }
+  .meta-row:last-child{ border-bottom:none; }
+  .meta-row span:first-child{ color: var(--text-muted); }
+  .meta-row span:last-child{ color: var(--text-primary); text-align:right; }
+
+  footer{
+    text-align:center;
+    padding:20px;
+    font-size:0.78rem;
+    color: var(--text-muted);
+    background: var(--bg-header);
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">EZZINE STORE</div>
+    <div class="tabs">
+      <a class="tab" href="#about">About</a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <!-- EDIT: replace with your app name -->
+      <h1>ZINNE</h1>
+      <!-- EDIT: replace with your app's short tagline -->
+      <p>Simple, fast messaging with the people who matter most — calls, chat, and location, all in one place.</p>
+    </div>
+  </div>
+
+  <div class="info-strip">
+    <span><b>Developer:</b> MD KASSI EZZIN</span>
+    <span><b>Price:</b> Free</span>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="shots">
+        <!-- EDIT: replace each shot below with <img src="your-screenshot.jpg" style="width:100%;height:100%;object-fit:cover;"> -->
+        <div class="shot">Screenshot 1</div>
+        <div class="shot">Screenshot 2</div>
+        <div class="shot">Screenshot 3</div>
+        <div class="shot">Screenshot 4</div>
+      </div>
+
+      <div class="section" id="about">
+        <h2>About this app</h2>
+        <!-- EDIT: replace with your app's bio / description -->
+        <p>ZINNE is a clean, modern messaging app built for quick chats, real voice and video calls, and optional live location sharing with the one to three people you trust most. No clutter, no distractions — just a smooth, fast way to stay connected.</p>
+      </div>
+
+      <div class="section" id="features">
+        <h2>Features</h2>
+        <div class="tags">
+          <span class="tag">Messaging</span>
+          <span class="tag">Location sharing</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="download">
+      <div class="sidebar-card">
+        <div class="app-id">
+          <!-- EDIT: replace src with your app icon image -->
+          <img class="app-icon" src="your-app-icon.png" alt="ZINNE icon">
+          <div>
+            <h3>ZINNE</h3>
+            <span>Messaging app</span>
+          </div>
+        </div>
+        <!-- EDIT: replace href="#" with your real APK / store link -->
+        <a href="#" class="install-btn">Install now</a>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="meta-row"><span>Developer</span><span>MD KASSI EZZINE</span></div>
+        <div class="meta-row"><span>Size</span><span>—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>EZZINE STORE - WITH MD KASSI EZZINE</footer>
+
+</body>
+</html>
